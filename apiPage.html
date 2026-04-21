@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Clima con ESP32 </title>
+        <style>
+
+        </style>
+    </head>
+    <body>
+        <h1> Temperatura Actual en Puebla </h1>
+
+        <form action="/setcoords" method="GET">
+            Latitud : <input type="text" name="lat" value="18.37">
+            <br>
+            <br>
+            Longitud : <input type="text" name="lat" value="-97.37">
+            <br>
+            <br>
+
+            <inputm type="submit" value="Consultar">
+        </form>
+        <p> Temperatura Actual </p>
+        <p id="tempValue">---</p>
+        
+        <p> Estado del Led (noche = encendido) : </p>
+        <p id="ledStatuts">---</p>
+
+        <h2> Respuesta JSON :</h2>
+        <pre id="jsonData">---</pre>
+        
+        <script>
+            function updateWeather(){
+                fetch ('/weather')
+                .then (response => response.json())
+                .then (data => {
+                    document.getElementById('tempValue')
+                    .innerText = data.temperature + "°C"
+
+                    document.getElementById('ledStatus')
+                    .innerText = data.led == 1 ? "Encendido" : "Apagado";
+
+                    document.getElementById('jsonData')
+                    .innerText = JSON.stringify(data.json,null,2) ;
+            });
+            }
+            updateWeather();
+            setInterval (updateWeather, 5000);
+        </script>
+    </body>
+</html>
